@@ -54,7 +54,7 @@ You should also install our git pre-commit hooks. These are checks that automati
 
 The projects uses the [pre-commit](https://pre-commit.com/) framework that makes managing git hooks easier across all contributors by ensuring everyone has the same ones set up.
 
-Install the framework once with `brew install pre-commit`. If you'd rather use uv, run `uv tool install pre-commit` instead, and if uv warns that its tool directory isn't on your `PATH`, run `uv tool update-shell` and open a new terminal. Then, in each project directory, run `pre-commit install`, followed by `pre-commit install-hooks`. This will set up the hooks that are specified in `.pre-commit-config.yaml`
+Install the framework once with `brew install pre-commit`. If you'd rather use uv, run `uv tool install --managed-python --python 3.13 pre-commit` instead (this uses uv's own Python, like the project's `.venv`), and if uv warns that its tool directory isn't on your `PATH`, run `uv tool update-shell` and open a new terminal. Then, in each project directory, run `pre-commit install`, followed by `pre-commit install-hooks`. This will set up the hooks that are specified in `.pre-commit-config.yaml`
 
 When you make a commit, have the project's `.venv` activated. Some hooks run `python manage.py …` with whichever `python` comes first on your `PATH`, so they fail if no environment or another project's environment is active.
 
